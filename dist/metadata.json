@@ -1,0 +1,667 @@
+{
+  "name": "Infrastructure Stack Tower",
+  "slug": "infrastructure-stack-tower",
+  "version": 1,
+  "description": "A 3D tower of translucent labelled slabs \u2014 CDN, Edge, API, Services, Database, Storage \u2014 that assemble tier-by-tier from the ground up, each slab settling with a soft physics-ish bounce. Thin glowing seams, real PhysicalMaterial transmission, PMREM HDRI lighting, pointer parallax. For high-end cloud / platform / infra-as-code landing pages.",
+  "dependencies": [
+    "three"
+  ],
+  "authorName": "@ybouane",
+  "authorUrl": "https://x.com/ybouane",
+  "tags": [
+    "three",
+    "3d",
+    "infrastructure",
+    "stack",
+    "cloud",
+    "platform",
+    "developer",
+    "saas",
+    "glass"
+  ],
+  "category": "Technical",
+  "featured": true,
+  "dateCreated": 1779580800000,
+  "poster": "/images/heroes/infrastructure-stack-tower.png",
+  "install": {
+    "package": "@crazygl/hero-infrastructure-stack-tower"
+  },
+  "config": {
+    "managedWidth": true,
+    "innerWidth": 1100,
+    "managedHeight": true,
+    "defaultHeight": 760,
+    "styleInheritance": "none",
+    "usesCanvas": true,
+    "usesWebGL": true,
+    "usesThree": true,
+    "pointerTracking": true,
+    "resizeTracking": true,
+    "scrollTracking": true,
+    "interactive": true,
+    "supportsTransparency": true,
+    "supportsFontCustomization": true,
+    "interactivityModes": [
+      "pointer",
+      "scroll",
+      "none"
+    ],
+    "interactivity": "pointer",
+    "scrollEffect": true
+  },
+  "customizer": {
+    "sections": [
+      {
+        "label": "Content",
+        "fields": [
+          {
+            "id": "contentType",
+            "label": "Content Type",
+            "type": "select",
+            "default": "heading",
+            "options": [
+              {
+                "label": "Heading",
+                "value": "heading"
+              },
+              {
+                "label": "Two Columns",
+                "value": "two-columns"
+              },
+              {
+                "label": "Custom",
+                "value": "custom"
+              }
+            ]
+          },
+          {
+            "id": "heading",
+            "label": "Heading",
+            "type": "text",
+            "default": "Your stack, end-to-end.",
+            "showWhen": {
+              "contentType": "heading"
+            }
+          },
+          {
+            "id": "subheading",
+            "label": "Subheading",
+            "type": "textarea",
+            "default": "From the CDN edge down to cold storage \u2014 one platform, every tier.",
+            "showWhen": {
+              "contentType": "heading"
+            }
+          },
+          {
+            "id": "column1",
+            "label": "Column 1",
+            "type": "node",
+            "default": "<h2>One stack.</h2><p>CDN, edge runtime, API gateway, services, database, storage.</p>",
+            "showWhen": {
+              "contentType": "two-columns"
+            }
+          },
+          {
+            "id": "column2",
+            "label": "Column 2",
+            "type": "node",
+            "default": "<h2>Every tier.</h2><p>Assembled from the ground up \u2014 observable, secure, fast.</p>",
+            "showWhen": {
+              "contentType": "two-columns"
+            }
+          },
+          {
+            "id": "content",
+            "label": "Content",
+            "type": "node",
+            "default": "<h1>Your stack, end-to-end.</h1>",
+            "showWhen": {
+              "contentType": "custom"
+            }
+          }
+        ]
+      },
+      {
+        "label": "CTA",
+        "fields": [
+          {
+            "id": "showCTA",
+            "label": "Show CTA button",
+            "type": "toggle",
+            "default": true,
+            "showWhen": {
+              "contentType": "heading"
+            }
+          },
+          {
+            "id": "ctaLabel",
+            "label": "CTA label",
+            "type": "text",
+            "default": "Explore the platform",
+            "showWhen": {
+              "showCTA": true
+            }
+          },
+          {
+            "id": "ctaTextColor",
+            "label": "CTA text",
+            "type": "color",
+            "default": "#0b1018",
+            "showWhen": {
+              "showCTA": true
+            }
+          },
+          {
+            "id": "ctaBgColor",
+            "label": "CTA background",
+            "type": "color",
+            "default": "#e6efff",
+            "showWhen": {
+              "showCTA": true
+            }
+          },
+          {
+            "id": "onCTAClick",
+            "label": "On click",
+            "type": "text",
+            "default": "",
+            "showWhen": {
+              "showCTA": true
+            },
+            "description": "URL to navigate to when the CTA is clicked. In code you can also pass a function with the same prop name \u2014 type-detected at runtime."
+          }
+        ]
+      },
+      {
+        "label": "Tiers",
+        "fields": [
+          {
+            "id": "tierCount",
+            "label": "Tier count",
+            "type": "slider",
+            "default": 6,
+            "min": 3,
+            "max": 8,
+            "step": 1,
+            "description": "Number of slabs in the tower. The slab labels below are used in order, top-to-bottom (top of the stack is the first label)."
+          },
+          {
+            "id": "tier1Label",
+            "label": "Tier 1 label (top)",
+            "type": "text",
+            "default": "CDN"
+          },
+          {
+            "id": "tier2Label",
+            "label": "Tier 2 label",
+            "type": "text",
+            "default": "Edge"
+          },
+          {
+            "id": "tier3Label",
+            "label": "Tier 3 label",
+            "type": "text",
+            "default": "API"
+          },
+          {
+            "id": "tier4Label",
+            "label": "Tier 4 label",
+            "type": "text",
+            "default": "Services"
+          },
+          {
+            "id": "tier5Label",
+            "label": "Tier 5 label",
+            "type": "text",
+            "default": "Database"
+          },
+          {
+            "id": "tier6Label",
+            "label": "Tier 6 label",
+            "type": "text",
+            "default": "Storage"
+          },
+          {
+            "id": "tier7Label",
+            "label": "Tier 7 label",
+            "type": "text",
+            "default": "Backup",
+            "showWhen": {
+              "tierCount": [
+                7,
+                8
+              ]
+            }
+          },
+          {
+            "id": "tier8Label",
+            "label": "Tier 8 label (bottom)",
+            "type": "text",
+            "default": "Cold archive",
+            "showWhen": {
+              "tierCount": 8
+            }
+          }
+        ]
+      },
+      {
+        "label": "Material",
+        "fields": [
+          {
+            "id": "slabMaterial",
+            "label": "Slab material",
+            "type": "select",
+            "default": "solid",
+            "options": [
+              {
+                "label": "Solid (default)",
+                "value": "solid"
+              },
+              {
+                "label": "Glass (refractive)",
+                "value": "glass"
+              },
+              {
+                "label": "Frosted",
+                "value": "frosted"
+              },
+              {
+                "label": "Metal",
+                "value": "metal"
+              }
+            ],
+            "description": "Solid is an opaque PBR panel with subtle brushed-grain micro-texture \u2014 gives the tower a planted, heavy feel. Glass uses real transmission for refraction. Frosted is a softer, hazier version. Metal is a polished mirror surface with subtle tint."
+          },
+          {
+            "id": "useAccentColor",
+            "label": "Single accent color",
+            "type": "toggle",
+            "default": true,
+            "description": "When ON, every slab uses the accent color. When OFF, each slab gets its own color (the six per-tier color pickers below)."
+          },
+          {
+            "id": "accentColor",
+            "label": "Accent color",
+            "type": "color",
+            "default": "#7aa9ff",
+            "showWhen": {
+              "useAccentColor": true
+            }
+          },
+          {
+            "id": "tier1Color",
+            "label": "Tier 1 color (top)",
+            "type": "color",
+            "default": "#9ad0ff",
+            "showWhen": {
+              "useAccentColor": false
+            }
+          },
+          {
+            "id": "tier2Color",
+            "label": "Tier 2 color",
+            "type": "color",
+            "default": "#7eb6ff",
+            "showWhen": {
+              "useAccentColor": false
+            }
+          },
+          {
+            "id": "tier3Color",
+            "label": "Tier 3 color",
+            "type": "color",
+            "default": "#6f9cff",
+            "showWhen": {
+              "useAccentColor": false
+            }
+          },
+          {
+            "id": "tier4Color",
+            "label": "Tier 4 color",
+            "type": "color",
+            "default": "#7e83ff",
+            "showWhen": {
+              "useAccentColor": false
+            }
+          },
+          {
+            "id": "tier5Color",
+            "label": "Tier 5 color",
+            "type": "color",
+            "default": "#9a73ff",
+            "showWhen": {
+              "useAccentColor": false
+            }
+          },
+          {
+            "id": "tier6Color",
+            "label": "Tier 6 color",
+            "type": "color",
+            "default": "#b865ff",
+            "showWhen": {
+              "useAccentColor": false
+            }
+          },
+          {
+            "id": "tier7Color",
+            "label": "Tier 7 color",
+            "type": "color",
+            "default": "#d05cff",
+            "showWhen": {
+              "useAccentColor": false
+            }
+          },
+          {
+            "id": "tier8Color",
+            "label": "Tier 8 color (bottom)",
+            "type": "color",
+            "default": "#e652d8",
+            "showWhen": {
+              "useAccentColor": false
+            }
+          },
+          {
+            "id": "seamColor",
+            "label": "Seam glow color",
+            "type": "color",
+            "default": "#aedcff",
+            "description": "Thin glowing seam between slabs."
+          },
+          {
+            "id": "seamStrength",
+            "label": "Seam strength",
+            "type": "slider",
+            "default": 0.96,
+            "min": 0,
+            "max": 1.5,
+            "step": 0.02
+          },
+          {
+            "id": "labelColor",
+            "label": "Label color",
+            "type": "color",
+            "default": "#ffffff"
+          }
+        ]
+      },
+      {
+        "label": "Tower",
+        "fields": [
+          {
+            "id": "slabWidth",
+            "label": "Slab width",
+            "type": "slider",
+            "default": 1.75,
+            "min": 1.6,
+            "max": 3.6,
+            "step": 0.05,
+            "unit": "world",
+            "description": "Horizontal width of each slab in world units."
+          },
+          {
+            "id": "slabDepth",
+            "label": "Slab depth",
+            "type": "slider",
+            "default": 1.7,
+            "min": 1,
+            "max": 2.6,
+            "step": 0.05,
+            "unit": "world",
+            "description": "Depth (front-to-back) of each slab."
+          },
+          {
+            "id": "slabThickness",
+            "label": "Slab thickness",
+            "type": "slider",
+            "default": 0.35,
+            "min": 0.15,
+            "max": 0.6,
+            "step": 0.01,
+            "unit": "world",
+            "description": "Vertical height of each individual slab."
+          },
+          {
+            "id": "slabGap",
+            "label": "Slab gap",
+            "type": "slider",
+            "default": 0.08,
+            "min": 0,
+            "max": 0.25,
+            "step": 0.005,
+            "unit": "world",
+            "description": "Vertical space between slabs. The seam glow lives in this gap."
+          },
+          {
+            "id": "slabBevel",
+            "label": "Slab bevel",
+            "type": "slider",
+            "default": 0.05,
+            "min": 0,
+            "max": 0.15,
+            "step": 0.002,
+            "unit": "rel",
+            "description": "Edge rounding on each slab."
+          },
+          {
+            "id": "towerOffsetX",
+            "label": "Tower X position",
+            "type": "slider",
+            "default": 2.4,
+            "min": -4,
+            "max": 4,
+            "step": 0.05,
+            "unit": "world",
+            "description": "Horizontal offset of the entire tower."
+          },
+          {
+            "id": "towerOffsetY",
+            "label": "Tower Y position",
+            "type": "slider",
+            "default": 0,
+            "min": -2,
+            "max": 2,
+            "step": 0.05,
+            "unit": "world"
+          }
+        ]
+      },
+      {
+        "label": "Assembly",
+        "fields": [
+          {
+            "id": "autoLoop",
+            "label": "Auto-loop assembly",
+            "type": "toggle",
+            "default": true,
+            "description": "When ON, the tower repeatedly assembles itself from the ground up. When OFF, the assembly is driven by scroll progress through the hero."
+          },
+          {
+            "id": "assemblySpeed",
+            "label": "Assembly speed",
+            "type": "slider",
+            "default": 1,
+            "min": 0.2,
+            "max": 3,
+            "step": 0.05,
+            "description": "How fast each slab settles. Higher = snappier, lower = more languid."
+          },
+          {
+            "id": "assemblyStagger",
+            "label": "Stagger between slabs",
+            "type": "slider",
+            "default": 0.32,
+            "min": 0.05,
+            "max": 1,
+            "step": 0.01,
+            "unit": "s",
+            "description": "Seconds between successive slabs starting to drop in."
+          },
+          {
+            "id": "loopInterval",
+            "label": "Loop interval",
+            "type": "slider",
+            "default": 4.5,
+            "min": 1.5,
+            "max": 12,
+            "step": 0.1,
+            "unit": "s",
+            "showWhen": {
+              "autoLoop": true
+            },
+            "description": "Seconds the fully-assembled tower holds before disassembling and starting over."
+          },
+          {
+            "id": "bounceStrength",
+            "label": "Bounce strength",
+            "type": "slider",
+            "default": 0,
+            "min": 0,
+            "max": 1.5,
+            "step": 0.02,
+            "description": "Overshoot when a slab settles. 0 (default) = critically-damped, solid thunk landing. 0.5\u20131 = visible bounce. >1 = exaggerated jiggle."
+          }
+        ]
+      },
+      {
+        "label": "Motion",
+        "fields": [
+          {
+            "id": "parallaxStrength",
+            "label": "Pointer parallax",
+            "type": "slider",
+            "default": 0.6,
+            "min": 0,
+            "max": 1.5,
+            "step": 0.02,
+            "description": "How strongly the camera tilts with the pointer. 0 = locked, 1 = ~\u00b110\u00b0 yaw."
+          },
+          {
+            "id": "ambientFloat",
+            "label": "Ambient float",
+            "type": "slider",
+            "default": 0.35,
+            "min": 0,
+            "max": 1,
+            "step": 0.01,
+            "description": "Gentle continuous bob of the whole tower so it never reads as static."
+          }
+        ]
+      },
+      {
+        "label": "Lighting",
+        "fields": [
+          {
+            "id": "keyColor",
+            "label": "Key light",
+            "type": "color",
+            "default": "#ffffff"
+          },
+          {
+            "id": "fillColor",
+            "label": "Fill light",
+            "type": "color",
+            "default": "#a8c6ff"
+          },
+          {
+            "id": "envIntensity",
+            "label": "Environment intensity",
+            "type": "slider",
+            "default": 1,
+            "min": 0,
+            "max": 2.5,
+            "step": 0.02,
+            "description": "Strength of the procedural studio HDRI reflections on the slabs."
+          }
+        ]
+      },
+      {
+        "label": "Layout",
+        "fields": [
+          {
+            "id": "contentAlign",
+            "label": "Content alignment",
+            "type": "select",
+            "default": "start",
+            "options": [
+              {
+                "label": "Start",
+                "value": "start"
+              },
+              {
+                "label": "Center",
+                "value": "center"
+              },
+              {
+                "label": "End",
+                "value": "end"
+              }
+            ]
+          },
+          {
+            "id": "paddingX",
+            "label": "Horizontal padding",
+            "type": "slider",
+            "default": 64,
+            "min": 0,
+            "max": 160,
+            "step": 4,
+            "unit": "px"
+          },
+          {
+            "id": "paddingY",
+            "label": "Vertical padding",
+            "type": "slider",
+            "default": 48,
+            "min": 0,
+            "max": 160,
+            "step": 4,
+            "unit": "px"
+          }
+        ]
+      },
+      {
+        "label": "Background",
+        "fields": [
+          {
+            "id": "transparentBackground",
+            "label": "Transparent background",
+            "type": "toggle",
+            "default": false
+          },
+          {
+            "id": "bgTop",
+            "label": "Background top",
+            "type": "color",
+            "default": "#0b0f1c",
+            "showWhen": {
+              "transparentBackground": false
+            }
+          },
+          {
+            "id": "bgBottom",
+            "label": "Background bottom",
+            "type": "color",
+            "default": "#02040a",
+            "showWhen": {
+              "transparentBackground": false
+            }
+          }
+        ]
+      },
+      {
+        "label": "Typography",
+        "fields": [
+          {
+            "id": "headingFontFamily",
+            "label": "Heading font",
+            "type": "font",
+            "default": "Inherit",
+            "showWhen": {
+              "contentType": "heading"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
